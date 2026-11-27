@@ -1,0 +1,21 @@
+{
+  "base": "http://localhost:5173",
+  "start": "npm run dev",
+  "pages": ["/", "/about"],
+  "wait": 1500,
+  "logins": {
+    "admin": {
+      "type": "api",
+      "url": "/api/auth/login",
+      "env": "server/.env",
+      "loginKey": "ADMIN_LOGIN",
+      "passwordKey": "ADMIN_PASSWORD"
+    },
+    "user": {
+      "type": "localStorage",
+      "env": ".env.local",
+      "items": { "token": "TEST_USER_TOKEN" }
+    }
+  },
+  "rules": ".claude/screens-rules.md"
+}
